@@ -81,6 +81,21 @@ Follow our detailed guide to run useSend locally
 
 [https://docs.usesend.com/get-started/local](https://docs.usesend.com/get-started/local)
 
+## Repository security
+
+Run `pnpm security:scan` from the workspace root with
+[OSV-Scanner v2](https://google.github.io/osv-scanner/installation/) on PATH.
+Each run sends package names and versions from `pnpm-lock.yaml` and
+`packages/python-sdk/poetry.lock` to the live OSV service, including development
+dependencies. It also checks local Node against the Noyra Cloud minimums in
+`scripts/runtime/node-security-policy.json`. Keep these minimums aligned with
+the platform when its policy changes.
+
+The command replaces `output/security/repository-scan.json` and exits with
+0 for clean, 1 for findings or 2 for an incomplete scan. It has no offline
+fallback. Run `pnpm test:security-scan` for the report tests. Application logic
+and container OS packages are outside this scan's scope.
+
 ## Docker
 
 We provide a Docker container for useSend, which is published on both DockerHub and GitHub Container Registry.

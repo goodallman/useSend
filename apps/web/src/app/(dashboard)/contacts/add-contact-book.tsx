@@ -30,7 +30,7 @@ import { useUpgradeModalStore } from "~/store/upgradeModalStore";
 import { LimitReason } from "~/lib/constants/plans";
 
 const contactBookSchema = z.object({
-  name: z.string({ required_error: "Name is required" }).min(1, {
+  name: z.string({ error: "Name is required" }).min(1, {
     message: "Name is required",
   }),
   variables: z.string().optional(),

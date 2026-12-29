@@ -18,7 +18,14 @@ export type AppEnv = {
 };
 
 export function getApp() {
-  const app = new OpenAPIHono<AppEnv>().basePath("/api");
+  const app = new OpenAPIHono<AppEnv>({
+    defaultHook(result, c) {
+      if (!result.success) {
+        const { name, message, issues } = result.error;
+        return c.json({ success: false, error: { name, message, issues } }, 400);
+      }
+    },
+  }).basePath("/api");
 
   app.onError(handleError);
 

@@ -1,0 +1,2 @@
+# Noyra Cloud owns the build-time policy. Repository-local scanner exceptions are
+# intentionally ignored so an application cannot suppress platform findings.

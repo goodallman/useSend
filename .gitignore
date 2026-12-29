@@ -46,3 +46,5 @@ __pycache__
 memory-profiles
 memory-baseline.json
 memory-analysis-report.html
+
+/output/security/

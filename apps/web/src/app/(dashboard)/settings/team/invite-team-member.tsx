@@ -39,10 +39,10 @@ import { LimitReason } from "~/lib/constants/plans";
 
 const inviteTeamMemberSchema = z.object({
   email: z
-    .string({ required_error: "Email is required" })
+    .string({ error: "Email is required" })
     .email("Invalid email address"),
   role: z.enum(["ADMIN", "MEMBER"], {
-    required_error: "Please select a role",
+    error: "Please select a role",
   }),
 });
 

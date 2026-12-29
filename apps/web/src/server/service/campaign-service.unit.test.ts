@@ -29,7 +29,7 @@ const {
   return {
     mockTx,
     mockDb: {
-      $transaction: vi.fn(async (callback: ReturnType<typeof vi.fn>) =>
+      $transaction: vi.fn(async (callback: (tx: typeof mockTx) => Promise<unknown>) =>
         callback(mockTx),
       ),
       contact: {

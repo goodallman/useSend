@@ -45,10 +45,10 @@ const EVENT_TYPES_ENUM = z.enum(WebhookEvents);
 
 const webhookSchema = z.object({
   url: z
-    .string({ required_error: "URL is required" })
+    .string({ error: "URL is required" })
     .url("Please enter a valid URL"),
   eventTypes: z.array(EVENT_TYPES_ENUM, {
-    required_error: "Select at least one event",
+    error: "Select at least one event",
   }),
   domainIds: z.array(z.number().int().positive()),
 });

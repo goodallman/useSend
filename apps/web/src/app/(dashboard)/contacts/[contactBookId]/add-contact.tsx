@@ -29,7 +29,7 @@ import { toast } from "@usesend/ui/src/toaster";
 import type { ReactNode } from "react";
 
 const contactsSchema = z.object({
-  contacts: z.string({ required_error: "Contacts are required" }).min(1, {
+  contacts: z.string({ error: "Contacts are required" }).min(1, {
     message: "Contacts are required",
   }),
 });

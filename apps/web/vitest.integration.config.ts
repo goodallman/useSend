@@ -7,11 +7,8 @@ export default mergeConfig(
     test: {
       include: ["src/**/*.integration.test.ts"],
       pool: "forks",
-      poolOptions: {
-        forks: {
-          singleFork: true,
-        },
-      },
+      fileParallelism: false,
+      isolate: false,
     },
   }),
 );

@@ -40,7 +40,7 @@ import { LimitReason } from "~/lib/constants/plans";
 
 const domainSchema = z.object({
   region: z.string().optional(),
-  domain: z.string({ required_error: "Domain is required" }).min(1, {
+  domain: z.string({ error: "Domain is required" }).min(1, {
     message: "Domain is required",
   }),
 });

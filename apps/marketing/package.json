@@ -17,7 +17,7 @@
     "@usesend/email-editor": "workspace:*",
     "@usesend/ui": "workspace:*",
     "iconoir-react": "^7.11.0",
-    "next": "15.5.18",
+    "next": "15.5.31",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
@@ -33,7 +33,7 @@
     "@usesend/eslint-config": "workspace:*",
     "@usesend/typescript-config": "workspace:*",
     "eslint": "^8.57.1",
-    "eslint-config-next": "^15.5.18",
+    "eslint-config-next": "15.5.31",
     "postcss": "^8.5.14",
     "prettier": "^3.5.3",
     "prettier-plugin-tailwindcss": "^0.6.11",

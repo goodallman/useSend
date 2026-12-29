@@ -38,7 +38,6 @@ type ConfirmationValues = {
 
 type ConfirmationSchema = z.ZodType<
   ConfirmationValues,
-  z.ZodTypeDef,
   ConfirmationValues
 >;
 
@@ -79,7 +78,7 @@ export const DeleteResource = <
   const setOpen = onOpenChange || setInternalOpen;
   const schema = (providedSchema ?? defaultSchema) as Schema;
 
-  const form = useForm<z.infer<Schema>>({
+  const form = useForm<z.input<Schema>, unknown, z.output<Schema>>({
     resolver: zodResolver(schema),
   });
 
@@ -158,7 +157,7 @@ export const DeleteResource = <
               </div>
               <FormField
                 control={form.control}
-                name={"confirmation" as FieldPath<z.infer<Schema>>}
+                name={"confirmation" as FieldPath<z.input<Schema>>}
                 render={({ field, formState }) => (
                   <FormItem>
                     <FormControl>
